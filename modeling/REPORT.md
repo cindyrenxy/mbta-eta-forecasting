@@ -82,7 +82,7 @@ Notes on the table:
    - For scale, Baseline B itself beats Baseline A by 0.72 s.
    - With static, calendar and history features only, the GBMs mostly refine the median lookup. This is a real
      but small improvement.
-2. **Direct and residual formulations are equivalent here** (within 0.01 s), because both baselines are also
+2. **No clear evidence of a difference between direct and residual formulations** (within 0.01 s), likely because both baselines are also
    features of the direct model. LightGBM beats XGBoost by about 0.035 s, with untuned parameters (LightGBM
    leaf-wise with 127 leaves; XGBoost depth 8) and about 5× less training time.
 3. **The gains concentrate where the median lookup is weakest.** Week-7 MAE change vs Baseline B (LightGBM,

@@ -325,7 +325,8 @@ The CI column is a 95% paired day-level bootstrap of the pooled improvement, res
   | LGBM residual on B vs XGBoost residual on B | +0.036 s | [0.022, 0.050] | 23/28 |
   | Ridge vs Baseline B | −0.877 s | — | 0/28 |
 
-  - The three LightGBM variants are indistinguishable.
+  - There is no clear evidence of a difference among the three LightGBM variants (intervals contain zero). This does
+    not demonstrate equivalence.
   - LightGBM beats XGBoost by a small but consistent margin.
   - Week 7 only (7 days): XGBoost direct +0.209 and XGBoost residual on A +0.215 over B.
 - **Limitations.**

@@ -7,68 +7,70 @@
 
 ## Project Overview
 
-**Problem.** When a bus leaves a stop, how long until it reaches the next stop, or the 10th stop from now? Segment
-travel times are short, right-skewed and noisy, and a plain historical median is already a strong predictor.
+This project predicts bus travel times and multi-stop arrival times (ETA) across the MBTA bus network. It collects
+19.6 million historical stop events, builds a leakage-controlled feature pipeline on the seven development weeks, trains
+a LightGBM model on the residual of a historical baseline, and evaluates it chronologically from single segments up to
+10 stops ahead.
 
-**Objective.** Measure how much a gradient-boosted model adds over strong historical baselines, using only
-information that is known at the forecast origin, with chronological validation and dependence-aware uncertainty.
+- **Large-scale data processing:** DuckDB pipeline producing 14.6 million eligible development records (weeks 1-7).
+- **As-of feature engineering:** schedule and calendar features plus historical statistics from earlier weeks only.
+- **LightGBM residual learning:** corrects a segment × day type × time period median baseline.
+- **Rolling-origin validation:** four expanding-window folds, 8.4 million evaluation records.
+- **Static multi-horizon ETA:** 1, 3, 5 and 10 stops ahead, predicted once at the forecast origin.
+- **Statistical evaluation:** paired comparisons with day-cluster bootstrap intervals.
 
-**Milestone 1 scope (this snapshot).** Static forecasting: schedule, calendar and historical features only. It covers
-data processing, historical baselines, residual learning, rolling-origin evaluation, static multi-stop ETA, and error
-analysis. It includes **no real-time inference and no production deployment**. The full write-up is in
+Milestone 1 (this release) covers static, offline forecasting. Full write-up:
 [docs/MILESTONE_1_REPORT.md](docs/MILESTONE_1_REPORT.md).
 
 ## Key Results
 
-### Data (three different populations)
+Development weeks 4-7 (2026-09-07 to 2026-10-04); all models are scored on identical rows.
+
+### Single-segment travel time
+
+| | Baseline B | LightGBM (residual on B) | Improvement |
+|---|---|---|---|
+| MAE (s) | 14.6565 | **14.4057** | **1.71%** (0.251 s; approx. 95% CI [0.210, 0.289]) |
+| RMSE (s) | 41.03 | 40.01 | 2.5% |
+| P99 absolute error (s) | 125.0 | 119.6 | 4.4% |
+| Mean signed error (s) | -5.20 | -4.26 | closer to 0 |
+
+- **Lower MAE on 27 of 28 evaluation days**, over 8,360,466 records, 152 routes and 11,002 segments.
+- Baseline B is the historical median by segment × day type × time period. The interval is a paired day-cluster
+  bootstrap (28 days, 10,000 resamples).
+- Week 7 alone: 14.713 s to 14.445 s (1.82%).
+- Additional baselines, models and diagnostics, including finer-grained historical baselines:
+  [technical report, Sections 5 and 7](docs/MILESTONE_1_REPORT.md#5-single-segment-model-performance).
+
+### Multi-horizon ETA
+
+![ETA MAE and MAE reduction by horizon](modeling/eta_evaluation/figures/eta_horizon_performance.png)
+
+| Horizon (stops) | Baseline B MAE (s) | LightGBM MAE (s) | MAE reduction | Approx. 95% CI (s) | Days improved | Windows | Coverage |
+|---|---|---|---|---|---|---|---|
+| 1 | 14.66 | 14.41 | 1.7% | [0.21, 0.29] | 27/28 | 8,360,466 | 88.8% |
+| 3 | 40.89 | 39.40 | 3.6% | [1.19, 1.76] | 26/28 | 7,159,632 | 81.7% |
+| 5 | 62.46 | 59.41 | 4.9% | [2.42, 3.63] | 26/28 | 6,129,786 | 75.6% |
+| 10 | 113.59 | 106.06 | **6.6%** | [5.94, 8.94] | 26/28 | 4,084,434 | 62.9% |
+
+ETA = sum of segment predictions plus as-of historical median dwell at intermediate stops, with no observed future
+event. Coverage is the share of candidate windows in which every segment was observed. Only these complete windows are
+scored, so the evaluated population differs by horizon.
+
+### Data
 
 | Population | Rows | Scope |
 |---|---|---|
 | Raw stop events collected | 19,629,531 | 8 weeks, 2026-08-17 to 2026-10-11 |
-| Eligible development records | 14,551,853 | Weeks 1-7, after eligibility filtering |
-| Evaluation records | 8,360,466 | Weeks 4-7 (152 routes, 11,002 segments) |
+| Eligible development records | 14,551,853 | Weeks 1-7 |
+| Evaluation records | 8,360,466 | Weeks 4-7 |
 
-### Single-segment travel time (weeks 4-7, development/validation)
-
-Four-fold expanding-window rolling origin, pooled over identical rows.
-
-| Predictor | MAE (s) | vs Baseline B |
-|---|---|---|
-| Baseline B: segment × day type × period median | 14.6565 | - |
-| Baseline H: segment × day type × **hour** median (exploratory diagnostic) | 14.6020 | -0.4% |
-| **LightGBM, residual on B** | **14.4057** | **-1.71%** |
-
-- LightGBM vs B: -0.251 s, approximate 95% CI [0.210, 0.289] s reduction (paired day-cluster bootstrap). Lower error
-  on 27 of 28 days; the exception is Labor Day.
-- LightGBM vs the stronger baseline H: -0.196 s (about 1.3%), approximate 95% CI [0.168, 0.229] s reduction.
-- Secondary, week 7 only (2,118,668 rows): 14.713 s to 14.445 s (-1.82%).
-
-Sources: [`overall_metrics.csv`](modeling/error_analysis/outputs/overall_metrics.csv),
-[`paired_comparisons.csv`](modeling/error_analysis/outputs/paired_comparisons.csv),
-[`a_overall.csv`](modeling/baseline_terminal_diagnostics/outputs/a_overall.csv),
-[`a_paired_day_bootstrap.csv`](modeling/baseline_terminal_diagnostics/outputs/a_paired_day_bootstrap.csv),
-[`model_comparison.csv`](modeling/outputs/model_comparison.csv).
-
-### Static multi-horizon ETA (weeks 4-7, complete windows)
-
-| Horizon (stops) | Baseline B MAE (s) | LightGBM MAE (s) | Change | Approx. 95% CI of difference (s) | Windows | Coverage of candidates |
-|---|---|---|---|---|---|---|
-| 1 | 14.66 | 14.41 | -1.7% | [-0.29, -0.21] | 8,360,466 | 88.8% |
-| 3 | 40.89 | 39.40 | -3.6% | [-1.76, -1.19] | 7,159,632 | 81.7% |
-| 5 | 62.46 | 59.41 | -4.9% | [-3.63, -2.42] | 6,129,786 | 75.6% |
-| 10 | 113.59 | 106.06 | -6.6% | [-8.94, -5.94] | 4,084,434 | 62.9% |
-
-- **Construction.** Predictions are made once, at the observed departure from the origin: the sum of stored segment
-  predictions plus as-of historical median dwell at intermediate stops. No observed future intermediate event is used.
-- **Complete windows only.** A window is scored only if every segment in it was observed. This is known only after the
-  fact, so results describe well-observed trips.
-- **Populations differ by horizon.** Compare models within a row, not percentages across rows.
-- **Systematic underprediction persists.** Mean error at 10 stops is -82.9 s (B) and -73.7 s (LightGBM), about
-  12-13% of the mean time to arrival.
-
-Sources: [`metrics_by_horizon.csv`](modeling/eta_evaluation/outputs/metrics_by_horizon.csv),
-[`paired_comparison_by_horizon.csv`](modeling/eta_evaluation/outputs/paired_comparison_by_horizon.csv),
-[`coverage_by_horizon.csv`](modeling/eta_evaluation/outputs/coverage_by_horizon.csv).
+Evidence: [segment metrics](modeling/error_analysis/outputs/overall_metrics.csv),
+[paired comparisons](modeling/error_analysis/outputs/paired_comparisons.csv),
+[all models by week](modeling/outputs/model_comparison.csv),
+[ETA metrics](modeling/eta_evaluation/outputs/metrics_by_horizon.csv),
+[ETA paired comparisons](modeling/eta_evaluation/outputs/paired_comparison_by_horizon.csv),
+[ETA coverage](modeling/eta_evaluation/outputs/coverage_by_horizon.csv).
 
 ## Architecture and Methodology
 
@@ -97,43 +99,33 @@ Details: [modeling/README.md](modeling/README.md), [docs/DATA_DICTIONARY.md](doc
 
 ## Key Research Findings
 
-Empirical, on development/validation weeks:
-
-1. **Historical baselines are strong.** LightGBM gains are small but consistent across days.
-2. **Finer baselines narrow the gap.** An hourly median captures part of the gain and is better than LightGBM on
-   weekday 15:00.
-3. **Direct and residual LightGBM are equivalent here** (pooled differences at most 0.007 s; intervals include zero).
-   The residual form is not claimed to be better than direct prediction.
-4. **Gains concentrate** in longer, higher-variability segments: historical median ≥ 60 s is 15% of rows and 64% of
-   the gain. Segments under 10 s show almost none.
-5. **Last segments contribute disproportionately** (3.5% of rows, 31% of the gain), but arrival-timestamp sources
-   disagree there, so no causal interpretation is made.
-6. **Multi-horizon.** Relative MAE improvement is larger at longer horizons, while coverage falls from 88.8% to 62.9%.
-
-### Selected figures
-
-Where LightGBM improves on Baseline B, by as-of segment history (weeks 4-7):
+1. **Consistent predictive improvement.** LightGBM lowers MAE in all four weekly folds and on 27 of 28 days. Of the
+   120 routes meeting the sample-size threshold, 119 improve.
+2. **Multi-horizon forecasting.** The MAE reduction is 1.7% at 1 stop and 6.6% (7.5 s) at 10 stops, and is present in
+   every evaluation week at every horizon.
+3. **Longer and more challenging segments.** Segments with a historical median of at least 60 s improve by 1.055 s
+   (2.6%) and contribute 64% of the total gain. The most variable of these (P90 at least 3× the median; about 28,000
+   records) improve by 5.8%.
+4. **Less underprediction, shorter error tails.** Mean signed error moves from -5.20 s to -4.26 s per segment and from
+   -82.9 s to -73.7 s at 10 stops. P99 segment error falls from 125.0 s to 119.6 s, and P95 10-stop ETA error from
+   349.0 s to 323.3 s.
+5. **Dependence-aware evaluation.** Model differences are paired on identical rows and resampled by service day, so
+   millions of correlated records are not treated as independent. Intervals for the MAE improvement over Baseline B
+   exclude zero at every horizon.
 
 ![MAE improvement by segment history](modeling/error_analysis/figures/improvement_by_segment_history.png)
 
-Weekday gain over Baseline B by scheduled hour: LightGBM vs the hourly baseline (weeks 4-7):
+## Limitations
 
-![Weekday gain by hour](modeling/baseline_terminal_diagnostics/figures/weekday_hourly_gain.png)
+- **Development evaluation.** Weeks 4-7 were also used for model comparison; no final held-out evaluation has been run.
+- **Week 8** (2026-10-05 to 2026-10-11) is reserved and not read by the modeling scripts, but it has prior exposure:
+  descriptive EDA, and a superseded baseline scored on part of 2026-10-05.
+- **Complete windows.** ETA results describe fully observed windows; both predictors still underpredict on average.
+- **Bootstrap.** Days are treated as exchangeable although they share weekly folds; intervals are approximate.
+- **Offline only.** No real-time inference or deployment; data timestamps are post-processed estimates.
 
-## Evaluation and Limitations
-
-- **Development evaluation.** Weeks 4-7 (2026-09-07 to 2026-10-04) were used for model comparison and the choice of
-  primary model, so the numbers above are validation results.
-- **Week 8 (2026-10-05 to 2026-10-11).** Reserved for a later evaluation, and the Milestone 1 feature, training and
-  evaluation scripts do not read it. It is **not free of prior exposure**: it was included in descriptive
-  eight-week EDA, and part of 2026-10-05 was used to score an earlier, superseded 7-day baseline. No full Week 8
-  evaluation of the current models has been done.
-- **Uncertainty.** Day-cluster bootstrap over 28 days. It handles within-day dependence, but days share training
-  folds and weeks, only 4 folds exist, and a single seed was used. Intervals are approximate and probably narrow.
-- **Selection.** Scored ETA windows are complete windows. Eligibility depends on observed events.
-- **Terminal arrivals.** Timestamp source precedence at terminals does not match the documentation; no ground truth.
-- **No ingest times.** LAMP stores event times only, so availability at t0 and real-time latency cannot be measured.
-- **Upstream changes.** The LAMP export can change; row counts and checks may differ when rebuilt.
+Details, alternative baselines and data-quality diagnostics:
+[technical report, Sections 7 and 8](docs/MILESTONE_1_REPORT.md#8-limitations).
 
 ## Data Acquisition and Reproduction
 
@@ -168,6 +160,7 @@ uv run python modeling/train_models.py            # ~3-4 h documented, 8-core M-
 uv run python modeling/evaluate.py                # ~1 min
 uv run python modeling/error_analysis/error_analysis.py
 uv run python modeling/eta_evaluation/eta_evaluation.py            # ~2-3 min
+uv run python modeling/eta_evaluation/plot_eta_horizons.py
 uv run python modeling/baseline_terminal_diagnostics/diagnostics.py
 ```
 

@@ -65,8 +65,9 @@ threshold search.
   CatBoost was planned and not implemented.
 
 **[E]** Pooled differences among the three LightGBM variants are at most 0.007 s, with intervals containing zero
-([`paired_comparisons.csv`](../modeling/error_analysis/outputs/paired_comparisons.csv)). Residual learning is not shown
-to be better than direct prediction. The primary variant has the lowest 4-week mean MAE; week 7 alone favors another
+([`paired_comparisons.csv`](../modeling/error_analysis/outputs/paired_comparisons.csv)). There is no clear evidence of a
+performance difference; this does not demonstrate equivalence, and residual learning is not shown to be better than
+direct prediction. The primary variant has the lowest 4-week mean MAE; week 7 alone favors another
 variant.
 
 ## 4. Temporal Evaluation Protocol
@@ -139,6 +140,8 @@ stored segment predictions. It is not a deployed system.
 
 Details and all checks: [eta_evaluation/REPORT.md](../modeling/eta_evaluation/REPORT.md).
 
+![ETA performance by horizon](../modeling/eta_evaluation/figures/eta_horizon_performance.png)
+
 ## 7. Residual Error Analysis and Statistical Reliability
 
 Consolidated from [error_analysis/REPORT.md](../modeling/error_analysis/REPORT.md) and
@@ -160,6 +163,14 @@ Consolidated from [error_analysis/REPORT.md](../modeling/error_analysis/REPORT.m
   larger corrections.
 
 ![Terminal diagnostics](../modeling/baseline_terminal_diagnostics/figures/terminal_diagnostics.png)
+
+**Finer historical baseline (exploratory) [E].** Moving from six time periods to scheduled hours (baseline H) changes
+Baseline B by +0.054 s [-0.0004, 0.101] (17/28 days), with weekday gains and weekend losses from low cell support.
+LightGBM improves on H by 0.196 s (about 1.3%). At weekday 15:00, H is better than LightGBM by 0.187 s
+[0.115, 0.267], which points to within-period time-of-day structure as part of what LightGBM learns **[I]**. Details
+and figures: [baseline_terminal_diagnostics/REPORT.md](../modeling/baseline_terminal_diagnostics/REPORT.md).
+
+![Weekday gain by hour](../modeling/baseline_terminal_diagnostics/figures/weekday_hourly_gain.png)
 
 **Statistical reliability.**
 
