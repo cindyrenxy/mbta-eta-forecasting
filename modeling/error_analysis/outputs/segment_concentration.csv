@@ -1,0 +1,14 @@
+quantity,value
+segments evaluated (weeks 4-7),11002.0000
+segments with >= 400 rows,6871.0000
+"rows in segments with >= 400 rows, %",90.9629
+"segments >= 400 rows with positive improvement, %",64.8232
+"segments >= 400 rows improved in all weeks present, %",22.3839
+"segments >= 400 rows worse in all weeks present, %",5.8507
+"gross improvement of improving segments, % of net total",114.5105
+"gross loss of worsening segments, % of net total",-14.5105
+"top 1% of segments (by summed improvement), % of net total",52.2433
+"top 10% of segments, % of net total",97.2775
+"top 1% of segments: row-weighted share that are a trip's last segment, %",27.4983
+number of top segments needed for 50% of net total,98.0000
+"median segment improvement (segments >= 400 rows), s",0.0274

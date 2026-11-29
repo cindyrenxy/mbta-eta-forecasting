@@ -1,0 +1,10 @@
+group,comparison,days,gain_s,ci_low,ci_high,days_positive
+all_rows,h_vs_b,28,0.0545,-0.0004,0.1010,17
+all_rows,l_vs_b,28,0.2508,0.2087,0.2882,27
+all_rows,l_vs_h,28,0.1963,0.1683,0.2285,28
+weekday_15,h_vs_b,19,0.9953,0.8788,1.1100,19
+weekday_15,l_vs_b,19,0.8084,0.6993,0.9214,19
+weekday_15,l_vs_h,19,-0.1869,-0.2671,-0.1151,3
+weekday_14_to_17,h_vs_b,19,0.4411,0.3709,0.5026,19
+weekday_14_to_17,l_vs_b,19,0.5185,0.4352,0.5983,19
+weekday_14_to_17,l_vs_h,19,0.0774,0.0413,0.1137,17

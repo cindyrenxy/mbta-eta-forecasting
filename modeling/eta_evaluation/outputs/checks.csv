@@ -1,0 +1,24 @@
+check,value,expected,passed
+max service_date read,2026-10-04,2026-10-04,True
+eligible evaluation segments with stored predictions,8360466,8360466,True
+"duplicate segment keys (service_date, trip_id, vehicle_label, stop_sequence)",0,0,True
+segments with a missing stored prediction,0,0,True
+segments not matched to a stop event,0,0,True
+eligible segments on duplicated stop keys,0,0,True
+complete windows where segment targets + intermediate dwell != actual TTA,0,0,True
+complete windows with a missing prediction or actual,0,0,True
+complete windows with negative actual TTA,0,0,True
+windows whose destination is not after the origin,0,0,True
+h=1 MAE of baseline_b equals error_analysis weeks 4-7 pooled MAE of baseline_cell,14.6565,14.6565,True
+h=1 MAE of lgbm equals error_analysis weeks 4-7 pooled MAE of lgbm_resid_cell,14.4057,14.4057,True
+max week in dwell history,7,7,True
+model features are all in the static/as-of list,none outside,none outside,True
+model features overlapping observed-time columns,0,0,True
+rows where minute_of_day / hour / time_period differ from the scheduled departure,0,0,True
+rows where feature plan_departure_sec differs from the raw schedule,0,0,True
+seg_median_hist: groups (week x segment x day type x period x hour) with > 1 value,0,0,True
+seg_p90_hist: groups (week x segment x day type x period x hour) with > 1 value,0,0,True
+seg_n_hist: groups (week x segment x day type x period x hour) with > 1 value,0,0,True
+cell_n_hist: groups (week x segment x day type x period x hour) with > 1 value,0,0,True
+baseline_seg: groups (week x segment x day type x period x hour) with > 1 value,0,0,True
+baseline_cell: groups (week x segment x day type x period x hour) with > 1 value,0,0,True

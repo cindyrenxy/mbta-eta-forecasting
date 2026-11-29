@@ -1,0 +1,6 @@
+feature,weeks,rows,spearman_with_target_residual
+dep_delay_s,"2, 3",4130384,0.0280
+up_resid_last_lat0,"2, 3",3969923,0.0497
+up_resid_mean3_lat0,"2, 3",3969923,0.0585
+up_resid_last_lat60,"2, 3",3770182,0.0409
+up_resid_mean3_lat60,"2, 3",3770182,0.0512

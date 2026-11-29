@@ -1,0 +1,47 @@
+# Environment, caches, temporary files
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+*.log
+*.tmp
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Local-only: agent instructions and exploratory outputs without code
+/AGENTS.md
+/CLAUDE.md
+/.claude/
+/Claude outputs/
+
+# Raw data, feature tables, row-level predictions, trained models
+/eda/data/
+/modeling/data/
+/modeling/artifacts/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# EDA: the notebook and plots include Week 8 statistics
+/eda/mbta_eda.ipynb
+/eda/plots/
+
+# EDA outputs: ignore everything except tables whose target statistics use weeks <= 7
+/eda/outputs/*
+!/eda/outputs/expanded/
+/eda/outputs/expanded/*
+!/eda/outputs/expanded/download_manifest.csv
+!/eda/outputs/expanded/baseline_readiness_validation_week.csv
+!/eda/outputs/expanded/baseline_rolling_origin.csv
+!/eda/outputs/expanded/variance_explained_by_grouping.csv
+!/eda/outputs/outliers/
+/eda/outputs/outliers/*
+!/eda/outputs/outliers/definition_checks.csv
+!/eda/outputs/outliers/outlier_summary.csv
+!/eda/outputs/outliers/outlier_by_median_bucket.csv
+!/eda/outputs/outliers/outlier_by_trip_position.csv

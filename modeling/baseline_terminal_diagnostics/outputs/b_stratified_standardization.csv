@@ -1,0 +1,7 @@
+strata,terminal_subset,terminal_rows,coverage,strata_used,observed_mae_b,expected_mae_b,ratio_b,observed_mae_l,expected_mae_l,observed_gain_l,expected_gain_l
+hist_median,all_terminal_rows,291177,1.0000,5,49.8422,23.8143,2.0929,47.6077,23.2620,2.2344,0.5523
+hist_median,terminal_rows_sources_agree_60s,205738,1.0000,5,29.9061,23.4534,1.2751,27.8671,22.9341,2.0390,0.5193
+hist_median_x_spread,all_terminal_rows,291177,0.9964,24,49.7428,28.3723,1.7532,47.6064,27.6321,2.1364,0.7402
+hist_median_x_spread,terminal_rows_sources_agree_60s,205738,0.9963,24,29.7359,27.2080,1.0929,27.8125,26.5558,1.9235,0.6522
+route_x_hist_median_x_spread,all_terminal_rows,291177,0.6929,344,42.4256,24.9166,1.7027,40.7233,24.3474,1.7023,0.5692
+route_x_hist_median_x_spread,terminal_rows_sources_agree_60s,205738,0.7376,316,26.2191,24.1195,1.0871,24.5290,23.5807,1.6902,0.5388

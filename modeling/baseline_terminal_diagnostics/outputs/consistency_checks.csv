@@ -1,0 +1,13 @@
+check,value,expected,passed
+weeks 4-7 eligible rows,8360466,8360466,True
+max service date,2026-10-04,<= 2026-10-04,True
+max evaluation week,7,<= 7,True
+reproduced as-of cell counts = cell_n_hist (mismatching rows),0,0,True
+reproduced as-of cell median = baseline_cell where cell used (max abs diff),0.0,0,True
+rows with a missing prediction,0,0,True
+hour cell count never exceeds its period cell count (rows),0,0,True
+scheduled hour 15 maps to one time period,1 (3_midday),1 (3_midday),True
+"build_features period() macro: hours 15, 16, 9, 10","3_midday, 4_pm_peak, 2_am_peak, 3_midday","3_midday, 4_pm_peak, 2_am_peak, 3_midday",True
+weekday 15:00 rows / LightGBM gain vs error_analysis,368709 / 0.8084,368709 / 0.8084,True
+eligible rows joined 1:1 to raw events,8360466,8360466,True
+last-segment rows / share of total gain (%) vs error_analysis,291311 / 31.38,291311 / 31.38,True

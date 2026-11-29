@@ -1,0 +1,5 @@
+h,n_windows,segment_mae_baseline_b_s,segment_mae_lgbm_s,eta_mae_baseline_b_s,eta_mae_lgbm_s,eta_segment_part_mae_baseline_b_s,eta_segment_part_mae_lgbm_s,segment_gain_s,segment_gain_pct,h_times_segment_gain_s,eta_gain_s,eta_gain_pct,eta_gain_over_h_times_segment_gain,eta_mae_over_h_times_segment_mae_baseline_b
+1,8360466,14.6565,14.4057,14.6565,14.4057,14.6565,14.4057,0.2508,1.7112,0.2508,0.2508,1.7112,1.0000,1.0000
+3,7159632,13.3518,13.1542,40.8933,39.4038,29.8609,28.8339,0.1976,1.4798,0.5927,1.4895,3.6424,2.5129,1.0209
+5,6129786,13.0356,12.8505,62.4612,59.4126,42.2251,40.1408,0.1851,1.4199,0.9255,3.0486,4.8808,3.2940,0.9583
+10,4084434,12.7256,12.5602,113.5866,106.0605,69.0117,63.6756,0.1654,1.3000,1.6544,7.5261,6.6259,4.5493,0.8926

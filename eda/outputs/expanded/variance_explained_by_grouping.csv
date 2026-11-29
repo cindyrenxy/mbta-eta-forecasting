@@ -1,0 +1,6 @@
+grouping,groups,share_of_variance_explained
+route,152,0.06467104496756271
+route_x_hour,2764,0.07299226203094766
+segment,11183,0.5863602987206722
+segment_x_time_period,55142,0.6119962917446071
+segment_x_day_type_x_time_period,135658,0.6216591742656905

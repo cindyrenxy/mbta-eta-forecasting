@@ -1,0 +1,23 @@
+[project]
+name = "mbta-eta-forecast"
+version = "0.1.0"
+description = "MBTA bus segment travel-time analysis and prediction"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "duckdb>=1.5.6",
+    "pandas>=3.0",
+    "matplotlib>=3.11",
+    "lightgbm>=4.7.0",
+    "xgboost>=3.2.0",
+    "scikit-learn>=1.9.1",
+]
+
+[dependency-groups]
+notebook = [
+    "jupyterlab",
+    "ipykernel",
+]
+
+[tool.uv]
+default-groups = ["notebook"]
+package = false

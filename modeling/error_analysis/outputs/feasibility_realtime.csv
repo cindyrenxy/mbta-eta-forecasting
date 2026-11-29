@@ -1,0 +1,32 @@
+feature,check,value,denominator,note
+all,raw time columns,"plan_stop_departure_sam, plan_travel_time_seconds, plan_route_direction_headway_seconds, stop_arrival_seconds, stop_departure_seconds, travel_time_seconds, stopped_duration_seconds, route_direction_headway_seconds, gtfs_arrival_dt, tm_actual_arrival_dt",,"event times (seconds after service-date midnight, or local timestamps)"
+all,columns recording when an event became available (feed/ingest time),0,,"none: availability latency cannot be measured from this data, only simulated"
+all,"stop_arrival_seconds equals gtfs_arrival_dt when GTFS-RT exists, %",94.83570272549409,,"arrival times are post-processed estimates (GTFS-RT first, TransitMaster fallback)"
+all,eligible evaluation rows (weeks 4-7),8360466,,
+all,"rows with t0 after midnight (t0_sec >= 86400), %",4.192146705697984,8360466.0000,times are relative to service_date; cross-date joins need service_date + seconds
+same_trip_upstream,"latency 0: immediate upstream segment eligible, %",92.51996240400953,8360466.0000,
+same_trip_upstream,"latency 0: any earlier eligible segment in the same trip instance, %",96.14334894729552,8360466.0000,the first segment of every trip has no upstream segment
+same_trip_upstream,"latency 60s: some upstream segment completed before t0-60, %",91.37832747600433,8360466.0000,
+same_trip_upstream,"latency 60s: the available segment is the immediate upstream one, %",10.041880440635726,8360466.0000,
+same_trip_upstream,latency 60s: matched segment not upstream (rows),0,8360466.0000,sanity check; should be 0
+same_trip_upstream,"latency 60s: median age of latest available segment, s",92.0,8360466.0000,
+previous_bus_route_segment,"latency 0s: previous traversal completed before t0-0, %",96.70942983321743,8360466.0000,same service_date only
+previous_bus_route_segment,"latency 0s: ... and completed within 15 / 30 min of t0, %",31.81 / 60.58,8360466.0000,
+previous_bus_route_segment,"latency 0s: median age (t0 - previous arrival), s",1393.0,8360466.0000,
+previous_bus_route_segment,latency 0s: matches from the same trip instance (loops),0,8360466.0000,
+previous_bus_route_segment,"latency 60s: previous traversal completed before t0-60, %",96.70085375623799,8360466.0000,same service_date only
+previous_bus_route_segment,"latency 60s: ... and completed within 15 / 30 min of t0, %",30.97 / 60.36,8360466.0000,
+previous_bus_route_segment,"latency 60s: median age (t0 - previous arrival), s",1408.0,8360466.0000,
+previous_bus_route_segment,latency 60s: matches from the same trip instance (loops),0,8360466.0000,
+previous_bus_physical_segment,"latency 0s: previous traversal completed before t0-0, %",97.66296519835139,8360466.0000,same service_date only
+previous_bus_physical_segment,"latency 0s: ... and completed within 15 / 30 min of t0, %",47.46 / 72.31,8360466.0000,
+previous_bus_physical_segment,"latency 0s: median age (t0 - previous arrival), s",933.0,8360466.0000,
+previous_bus_physical_segment,latency 0s: matches from the same trip instance (loops),0,8360466.0000,
+previous_bus_physical_segment,"latency 60s: previous traversal completed before t0-60, %",97.64995156968523,8360466.0000,same service_date only
+previous_bus_physical_segment,"latency 60s: ... and completed within 15 / 30 min of t0, %",46.27 / 72.02,8360466.0000,
+previous_bus_physical_segment,"latency 60s: median age (t0 - previous arrival), s",958.0,8360466.0000,
+previous_bus_physical_segment,latency 60s: matches from the same trip instance (loops),0,8360466.0000,
+departure_delay,"scheduled departure at stop k-1 available (raw LAG within trip instance), %",100.0,8360466.0000,delay = t0 - scheduled departure at k-1; known exactly at t0
+departure_delay,"median departure delay, s (plausibility only)",197.0,8360466.0000,
+departure_delay,"|delay| > 1 h, %",0.021410289809204414,8360466.0000,schedule-join or block issues; inspect before use
+all,"eligible rows in trip instances that repeat a stop_id, %",0.6634678019143909,8360466.0000,"join on stop_sequence within a trip instance, not on stop_id"

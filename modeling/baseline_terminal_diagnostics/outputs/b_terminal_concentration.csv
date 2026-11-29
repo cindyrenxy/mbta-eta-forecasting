@@ -1,0 +1,13 @@
+unit,top_k,units_total,share
+routes,1,152,0.1389
+routes,5,152,0.3765
+routes,10,152,0.5141
+routes,20,152,0.6933
+segments,1,421,0.1404
+segments,5,421,0.3422
+segments,10,421,0.4703
+segments,20,421,0.6483
+routes_by_abs_error_b,1,152,0.0505
+routes_by_abs_error_b,5,152,0.1687
+routes_by_abs_error_b,10,152,0.2762
+routes_by_abs_error_b,20,152,0.4135

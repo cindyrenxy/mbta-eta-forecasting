@@ -1,0 +1,14 @@
+check,value,expected,passed
+max evaluation week,7,<= 7,True
+max service date,2026-10-04,<= 2026-10-04,True
+row_id unique,8360466,8360466,True
+"(service_date, trip_id, vehicle_label, stop_sequence) unique",8360466,8360466,True
+prediction file week = feature week,0,0,True
+eligible rows matched to exactly one raw event,0,0,True
+"per-week MAE equals model_comparison.csv (34 model-weeks), max abs diff",4.9463671158989087e-05,< 5e-4,True
+equal-weighted daily MAE difference vs daily_paired_summary.csv,-0.23662181571354093,-0.2366,True
+week-7 trip_position slice MAE equals metrics_by_slice.csv,4.681477877710449e-05,< 5e-4,True
+is_first_segment vs raw sequence position (mismatching rows),583,small (info),True
+is_last_segment vs raw sequence position (mismatching rows),177,small (info),True
+minute_of_day and hour derived from scheduled departure (mismatching rows),0,0,True
+t0_sec / tt / vehicle_label / trip_id not in model features,"route_id,day_type,time_period,direction_id,stop_sequence,is_timepoint,plan_tt,minute_of_day,dow,is_holiday,baseline_seg,baseline_cell,seg_p90_hist,seg_n_hist,cell_n_hist",no observed times,True

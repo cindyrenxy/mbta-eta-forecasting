@@ -1,0 +1,2 @@
+eligible_rows_all_8_weeks,eligible_rows_analyzed,share_tt_eq_arrival_minus_prev_departure,share_previous_stop_id_eq_lag_stop_id,share_consecutive_stop_sequence,segments,physical_stop_pairs,stop_pairs_with_multiple_segments,max_segments_per_stop_pair,row_share_on_shared_stop_pairs
+16684541,14551853,1.0,1.0,0.9999972512091759,11194,7621,2223.0,10,0.5080907565517601

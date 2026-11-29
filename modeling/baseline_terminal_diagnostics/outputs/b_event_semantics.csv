@@ -1,0 +1,5 @@
+position,rows,share_departure_eq_arrival,share_dwell_0,share_timepoint,share_has_gtfs,share_has_tm,share_arrival_eq_gtfs,share_arrival_eq_tm_not_gtfs,share_arrival_eq_neither,share_tm_used_when_both,share_gtfs_before_t0_when_tm_used,share_sources_disagree_60s_when_both,gtfs_minus_tm_p05,gtfs_minus_tm_p50,gtfs_minus_tm_p95,share_has_next_trip,share_next_trip_starts_same_stop,share_next_start_arrival_eq_this_arrival,obs_layover_p50,plan_layover_p50,share_arrival_after_next_departure,share_of_those_gtfs_also_after_next_departure
+first,291417,0.0635,0.0635,0.2045,0.9794,0.1910,0.9166,0.0746,0.0089,0.3373,0.6563,0.2358,-1058.0000,4.0000,22.0000,,,,,,,
+last,291311,1.0000,1.0000,0.9916,0.9083,0.9011,0.3079,0.6453,0.0468,0.7116,0.0003,0.1270,-50.0000,9.0000,83.0000,0.9484,0.6821,0.2132,418.0000,480.0000,0.0035,0.2990
+other_non_timepoint,6295670,0.0759,0.0759,0.0000,1.0000,0.0000,0.9998,0.0000,0.0002,,,,,,,,,,,,,
+other_timepoint,1482068,0.0509,0.0509,1.0000,0.9390,0.9656,0.8518,0.1189,0.0293,0.0688,0.0017,0.0227,-2.0000,8.0000,31.0000,,,,,,,

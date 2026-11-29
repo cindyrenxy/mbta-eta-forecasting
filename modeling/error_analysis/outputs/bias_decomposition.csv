@@ -1,0 +1,15 @@
+quantity,value_s_or_pct
+mean_target,39.7145
+median_target,21.0000
+mean_pred_baseline_seg,33.7868
+mean_pred_baseline_cell,34.5112
+mean_pred_ridge_resid_cell,39.1723
+mean_pred_lgbm_direct,35.3583
+mean_pred_lgbm_resid_seg,35.3515
+mean_pred_lgbm_resid_cell,35.4550
+mean_pred_xgb_resid_cell,35.3536
+mean_error_oracle_cell_median,-3.9089
+mae_oracle_cell_median,13.5084
+mean_error_oracle_cell_mean,-0.0000
+mae_oracle_cell_mean,14.5052
+pct_target_above_cell_mean,42.6780

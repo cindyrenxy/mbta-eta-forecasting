@@ -1,0 +1,10 @@
+x,y,n_routes,spearman_rho,p_value_naive,note
+hist_p90_minus_median_mean_s,improvement_s,120,0.4041,0.0000,as-of x
+hist_p90_minus_median_mean_s,improvement_pct,120,-0.0003,0.9977,as-of x
+hist_p90_over_median_mean,improvement_s,120,0.2660,0.0033,as-of x
+hist_p90_over_median_mean,improvement_pct,120,0.0782,0.3959,as-of x
+hist_median_mean_s,improvement_s,120,0.2235,0.0141,as-of x
+hist_median_mean_s,improvement_pct,120,-0.1327,0.1485,as-of x
+mae_b,improvement_s,120,0.4969,0.0000,retrospective (mae_b uses realized targets)
+mae_b,improvement_pct,120,0.0825,0.3702,retrospective (mae_b uses realized targets)
+route weekday peak improvement minus off-peak improvement,count / median,120,,,peak > off-peak on 84 of 120 routes; median difference 0.043 s

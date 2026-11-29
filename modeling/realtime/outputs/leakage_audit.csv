@@ -1,0 +1,30 @@
+check,value,expected,passed
+output_rows_equal_input_rows,12490850.0000,12490850,True
+output_row_id_duplicates,0.0000,0,True
+input_rows_missing_from_output,0.0000,0,True
+raw_schedule_join_not_one_to_one,0.0000,0,True
+raw_previous_event_departure_differs_from_t0,0.0000,0,True
+dep_delay_not_t0_minus_scheduled_prev_departure,0.0000,0,True
+dep_delay_abs_gt_12h_(day_wrap_symptom),0.0000,0,True
+up_n_eligible_upstream_equals_window_count_of_earlier_rows,0.0000,0,True
+lat0: newest observation completed after t0 - latency,0.0000,0,True
+lat0: any mean3 observation completed after t0 - latency,0.0000,0,True
+lat0: observation not strictly upstream (stop_sequence),0.0000,0,True
+lat0: age below latency,0.0000,0,True
+lat0: availability flag inconsistent with NaN pattern,0.0000,0,True
+lat0: source row re-join count equals available rows,12007955.0000,12007955,True
+lat0: source row re-join unmatched,0.0000,0,True
+lat0: source row residual/arrival mismatch,0.0000,0,True
+lat0: rows exactly on the availability boundary (completion + latency = t0),815925.0000,info,True
+lat60: newest observation completed after t0 - latency,0.0000,0,True
+lat60: any mean3 observation completed after t0 - latency,0.0000,0,True
+lat60: observation not strictly upstream (stop_sequence),0.0000,0,True
+lat60: age below latency,0.0000,0,True
+lat60: availability flag inconsistent with NaN pattern,0.0000,0,True
+lat60: source row re-join count equals available rows,11416512.0000,11416512,True
+lat60: source row re-join unmatched,0.0000,0,True
+lat60: source row residual/arrival mismatch,0.0000,0,True
+lat60: rows exactly on the availability boundary (completion + latency = t0),256935.0000,info,True
+lat0: eligible upstream segment exists but none completed by t0,0.0000,0,True
+lat60 availability is a subset of lat0,0.0000,0,True
+independent_pandas_recomputation_93252_rows_max_abs_diff,0.0000,0,True

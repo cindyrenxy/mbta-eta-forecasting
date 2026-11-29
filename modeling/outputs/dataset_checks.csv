@@ -1,0 +1,14 @@
+check,value,expected,passed
+eligible_rows_weeks_1_to_7,14551853.0,14551853,True
+max_week_read,7.0,7,True
+target_equals_arrival_minus_prev_departure_mismatches,0.0,0,True
+previous_stop_id_equals_lagged_stop_id_mismatches,0.0,0,True
+duplicate_keys_all_stop_events,854.0,info,True
+duplicate_keys_eligible_rows,0.0,0,True
+placeholder_vehicle_label_rows_all_events,283897.0,info,True
+placeholder_vehicle_label_rows_eligible,0.0,0,True
+row_id_not_unique,0.0,0,True
+baseline_null_rows,0.0,0,True
+asof_segment_median_recomputed_numpy_max_abs_diff_300_rows,0.0,0,True
+week7_mae_baseline_seg_matches_eda,15.430258,15.430258,True
+week7_mae_baseline_cell_matches_eda,14.712668,14.712668,True

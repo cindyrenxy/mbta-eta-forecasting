@@ -1,0 +1,44 @@
+{
+  "python": "3.11.14",
+  "platform": "macOS-14.6.1-arm64-arm-64bit",
+  "packages": {
+    "duckdb": "1.5.6",
+    "pandas": "3.0.6",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0"
+  },
+  "seed": 42,
+  "n_threads": 6,
+  "eval_weeks": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "first_train_week": 2,
+  "smoke_test": false,
+  "gbm_features": [
+    "route_id",
+    "day_type",
+    "time_period",
+    "direction_id",
+    "stop_sequence",
+    "is_timepoint",
+    "plan_tt",
+    "minute_of_day",
+    "dow",
+    "is_holiday",
+    "baseline_seg",
+    "baseline_cell",
+    "seg_p90_hist",
+    "seg_n_hist",
+    "cell_n_hist"
+  ],
+  "categorical": [
+    "route_id",
+    "day_type",
+    "time_period"
+  ]
+}

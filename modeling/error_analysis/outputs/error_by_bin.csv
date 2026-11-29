@@ -1,0 +1,46 @@
+binning,note,bin,model,rows,mean_target,mean_prediction,mean_error,median_error,mae
+actual_tt,retrospective: grouped by realized target,1_<10s,baseline_cell,1548431,4.4105,9.3478,4.9373,5.0000,5.2145
+actual_tt,retrospective: grouped by realized target,1_<10s,lgbm_resid_cell,1548431,4.4105,9.5530,5.1425,4.8510,5.3937
+actual_tt,retrospective: grouped by realized target,1_<10s,ridge_resid_cell,1548431,4.4105,11.3907,6.9801,5.5183,7.5370
+actual_tt,retrospective: grouped by realized target,2_10-30s,baseline_cell,3839341,17.4942,18.6940,1.1998,0.0000,5.7638
+actual_tt,retrospective: grouped by realized target,2_10-30s,lgbm_resid_cell,3839341,17.4942,19.0989,1.6046,0.1015,5.8908
+actual_tt,retrospective: grouped by realized target,2_10-30s,ridge_resid_cell,3839341,17.4942,21.8901,4.3959,2.5725,7.5401
+actual_tt,retrospective: grouped by realized target,3_30-60s,baseline_cell,1398054,42.0723,39.7097,-2.3626,-4.0000,14.4049
+actual_tt,retrospective: grouped by realized target,3_30-60s,lgbm_resid_cell,1398054,42.0723,40.7145,-1.3578,-3.4884,14.3882
+actual_tt,retrospective: grouped by realized target,3_30-60s,ridge_resid_cell,1398054,42.0723,45.5149,3.4426,0.5941,14.9525
+actual_tt,retrospective: grouped by realized target,4_60-120s,baseline_cell,1023908,83.2576,67.3784,-15.8793,-17.0000,28.2909
+actual_tt,retrospective: grouped by realized target,4_60-120s,lgbm_resid_cell,1023908,83.2576,69.2091,-14.0485,-14.8539,27.4707
+actual_tt,retrospective: grouped by realized target,4_60-120s,ridge_resid_cell,1023908,83.2576,75.6955,-7.5621,-9.8502,26.9960
+actual_tt,retrospective: grouped by realized target,5_120-300s,baseline_cell,488602,172.4941,130.6248,-41.8694,-38.5000,55.3211
+actual_tt,retrospective: grouped by realized target,5_120-300s,lgbm_resid_cell,488602,172.4941,134.4483,-38.0458,-34.9176,52.7460
+actual_tt,retrospective: grouped by realized target,5_120-300s,ridge_resid_cell,488602,172.4941,142.3599,-30.1342,-28.7966,51.9858
+actual_tt,retrospective: grouped by realized target,6_300s+,baseline_cell,62130,477.8326,224.5873,-253.2453,-182.0000,260.6769
+actual_tt,retrospective: grouped by realized target,6_300s+,lgbm_resid_cell,62130,477.8326,238.6033,-239.2293,-166.0331,248.7573
+actual_tt,retrospective: grouped by realized target,6_300s+,ridge_resid_cell,62130,477.8326,243.3964,-234.4362,-166.4706,246.2376
+historical_segment_median,"as-of, deployment-relevant",0_unseen,baseline_cell,1120,112.4437,27.8339,-84.6098,-34.0000,88.3366
+historical_segment_median,"as-of, deployment-relevant",0_unseen,lgbm_resid_cell,1120,112.4437,45.1880,-67.2557,-23.2596,76.6679
+historical_segment_median,"as-of, deployment-relevant",0_unseen,ridge_resid_cell,1120,112.4437,32.3238,-80.1200,-30.5889,85.6094
+historical_segment_median,"as-of, deployment-relevant",1_<10s,baseline_cell,1223070,7.4591,5.9707,-1.4884,0.0000,4.4089
+historical_segment_median,"as-of, deployment-relevant",1_<10s,lgbm_resid_cell,1223070,7.4591,6.0935,-1.3655,0.0085,4.3836
+historical_segment_median,"as-of, deployment-relevant",1_<10s,ridge_resid_cell,1223070,7.4591,7.5669,0.1078,1.0615,5.3258
+historical_segment_median,"as-of, deployment-relevant",2_10-30s,baseline_cell,4482377,21.2127,17.7019,-3.5108,0.0000,8.7253
+historical_segment_median,"as-of, deployment-relevant",2_10-30s,lgbm_resid_cell,4482377,21.2127,18.2223,-2.9904,0.0991,8.6582
+historical_segment_median,"as-of, deployment-relevant",2_10-30s,ridge_resid_cell,4482377,21.2127,20.9679,-0.2448,2.3650,9.4991
+historical_segment_median,"as-of, deployment-relevant",3_30-60s,baseline_cell,1373360,50.2717,43.0989,-7.1727,-1.0000,19.0069
+historical_segment_median,"as-of, deployment-relevant",3_30-60s,lgbm_resid_cell,1373360,50.2717,44.4918,-5.7798,0.1980,18.7149
+historical_segment_median,"as-of, deployment-relevant",3_30-60s,ridge_resid_cell,1373360,50.2717,49.2477,-1.0240,4.3605,19.6488
+historical_segment_median,"as-of, deployment-relevant",4_60s+,baseline_cell,1280539,123.8998,111.4055,-12.4944,-1.5000,40.4757
+historical_segment_median,"as-of, deployment-relevant",4_60s+,lgbm_resid_cell,1280539,123.8998,114.1191,-9.7807,0.2701,39.4207
+historical_segment_median,"as-of, deployment-relevant",4_60s+,ridge_resid_cell,1280539,123.8998,122.2817,-1.6182,7.3768,41.9286
+predicted_baseline_b,"as-of, deployment-relevant",1_<10s,baseline_cell,1253386,7.5440,5.7665,-1.7775,0.0000,4.4542
+predicted_baseline_b,"as-of, deployment-relevant",1_<10s,lgbm_resid_cell,1253386,7.5440,6.1511,-1.3930,0.0077,4.4253
+predicted_baseline_b,"as-of, deployment-relevant",1_<10s,ridge_resid_cell,1253386,7.5440,7.4620,-0.0820,0.8839,5.3714
+predicted_baseline_b,"as-of, deployment-relevant",2_10-30s,baseline_cell,4375998,20.5431,17.2313,-3.3118,0.0000,8.2625
+predicted_baseline_b,"as-of, deployment-relevant",2_10-30s,lgbm_resid_cell,4375998,20.5431,17.7021,-2.8411,0.0980,8.2131
+predicted_baseline_b,"as-of, deployment-relevant",2_10-30s,ridge_resid_cell,4375998,20.5431,20.5313,-0.0119,2.4613,9.0624
+predicted_baseline_b,"as-of, deployment-relevant",3_30-60s,baseline_cell,1417369,49.3187,41.8475,-7.4712,-1.0000,18.9745
+predicted_baseline_b,"as-of, deployment-relevant",3_30-60s,lgbm_resid_cell,1417369,49.3187,43.2198,-6.0989,0.2037,18.6758
+predicted_baseline_b,"as-of, deployment-relevant",3_30-60s,ridge_resid_cell,1417369,49.3187,48.2467,-1.0720,4.5276,19.6272
+predicted_baseline_b,"as-of, deployment-relevant",4_60s+,baseline_cell,1313713,123.9059,111.5802,-12.3256,-1.0000,41.0304
+predicted_baseline_b,"as-of, deployment-relevant",4_60s+,lgbm_resid_cell,1313713,123.9059,114.1710,-9.7349,0.3361,39.9488
+predicted_baseline_b,"as-of, deployment-relevant",4_60s+,ridge_resid_cell,1313713,123.9059,121.7294,-2.1764,6.8967,42.3654

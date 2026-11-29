@@ -1,0 +1,6 @@
+hour_level,rows,share,mae_b,mae_h,mae_l,median_hour_cell_rows
+fallback_B_cell,755503,0.0904,11.3494,11.3494,11.1641,6.0000
+fallback_B_global,1,0.0000,269.0000,269.0000,265.5541,
+fallback_B_route_hour,1119,0.0001,88.1752,88.1752,76.4991,
+fallback_B_segment,163484,0.0196,12.4708,12.4708,12.0484,3.0000
+hour_cell,7440359,0.8899,15.0293,14.9680,14.7773,48.0000

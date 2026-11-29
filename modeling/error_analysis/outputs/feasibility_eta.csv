@@ -1,0 +1,41 @@
+question,check,value,denominator,note
+1 unique trip instance,"(service_date, trip_id) pairs, weeks 4-7 non-shuttle",326691,,
+1 unique trip instance,trips served by > 1 vehicle_label,2595,326691.0000,"trip instance key must be (service_date, trip_id, vehicle_label)"
+1 unique trip instance,"trip instances (service_date, trip_id, vehicle_label)",329359,,
+1 unique trip instance,instances with duplicated stop_sequence rows,20,329359.0000,known duplicate keys (different tm_pullout_id); never eligible
+2 unambiguous ordering,instances with gaps in stop_sequence,30,329359.0000,
+2 unambiguous ordering,instances not starting at stop_sequence 1,1347,329359.0000,"partial instances (e.g., vehicle swap mid-trip)"
+2 unambiguous ordering,instances visiting a stop_id more than once,1294,329359.0000,"loops: order by stop_sequence, never by stop_id"
+3 intermediate arrivals/departures,intermediate stop events,9091842,,
+3 intermediate arrivals/departures,"with observed arrival, %",92.90399019252644,9091842.0000,
+3 intermediate arrivals/departures,"with observed departure, %",92.90399019252644,9091842.0000,
+3 intermediate arrivals/departures,arrival observed XOR departure observed,0,9091842.0000,arrival and departure are missing together
+4 dwell = departure - arrival,stopped_duration_seconds differs from departure - arrival (rows),0,9091842.0000,
+5 dwell distribution (intermediate stops),"timepoint: missing, %",2.880927251581656,1673246.0000,
+5 dwell distribution (intermediate stops),"timepoint: dwell negative, % of observed",0.0,1625041.0000,
+5 dwell distribution (intermediate stops),"timepoint: dwell zero, % of observed",5.445524143698528,1625041.0000,
+5 dwell distribution (intermediate stops),"timepoint: dwell gt120, % of observed",2.76491485445598,1625041.0000,
+5 dwell distribution (intermediate stops),"timepoint: dwell gt300, % of observed",0.13839650814964052,1625041.0000,
+5 dwell distribution (intermediate stops),"timepoint: dwell gt900, % of observed",0.020676401395410948,1625041.0000,
+5 dwell distribution (intermediate stops),"timepoint: dwell p50 / p90 / p99, s",28 / 81 / 159,1625041.0000,
+5 dwell distribution (intermediate stops),"non-timepoint: missing, %",8.046711264503418,7418596.0000,
+5 dwell distribution (intermediate stops),"non-timepoint: dwell negative, % of observed",0.0,6821643.0000,
+5 dwell distribution (intermediate stops),"non-timepoint: dwell zero, % of observed",7.781351208206,6821643.0000,
+5 dwell distribution (intermediate stops),"non-timepoint: dwell gt120, % of observed",1.0420803316737626,6821643.0000,
+5 dwell distribution (intermediate stops),"non-timepoint: dwell gt300, % of observed",0.08543396363603313,6821643.0000,
+5 dwell distribution (intermediate stops),"non-timepoint: dwell gt900, % of observed",0.007139042603079639,6821643.0000,
+5 dwell distribution (intermediate stops),"non-timepoint: dwell p50 / p90 / p99, s",18 / 57 / 122,6821643.0000,
+5 dwell distribution (intermediate stops),point_type=end: median dwell s / share zero,0 / 1.000,,terminal 'end' departure equals arrival; 'start' dwell is layover
+5 dwell distribution (intermediate stops),point_type=start: median dwell s / share zero,240 / 0.029,,terminal 'end' departure equals arrival; 'start' dwell is layover
+6 complete h-stop windows,"h=1: complete windows, % of origins with >= h stops ahead",88.75044240197042,9420166.0000,
+6 complete h-stop windows,"h=1: complete windows, % of origins with observed departure",95.3752831732839,8765834.0000,
+6 complete h-stop windows,"h=3: complete windows, % of origins with >= h stops ahead",81.69640600457915,8763645.0000,
+6 complete h-stop windows,"h=3: complete windows, % of origins with observed departure",87.66943319022546,8166567.0000,
+6 complete h-stop windows,"h=5: complete windows, % of origins with >= h stops ahead",75.59247159174991,8108912.0000,
+6 complete h-stop windows,"h=5: complete windows, % of origins with observed departure",81.10189974776583,7558056.0000,
+6 complete h-stop windows,"h=10: complete windows, % of origins with >= h stops ahead",62.85991750800296,6497600.0000,
+6 complete h-stop windows,"h=10: complete windows, % of origins with observed departure",67.45527711688644,6054954.0000,
+6 complete h-stop windows,"trip instances with every segment eligible, %",42.34163936616276,329359.0000,
+7 joining predictions across segments,"eligible rows / distinct (service_date, trip_id, vehicle_label, stop_sequence)",8360466.0 / 8360466.0,,"1:1, no duplicates or ambiguous matches"
+7 joining predictions across segments,eligible rows without a LightGBM prediction,0,8360466.0000,predictions exist only for eligible rows; non-eligible future segments have none
+8 future-feature dependence,model features,"route_id, day_type, time_period, direction_id, stop_sequence, is_timepoint, plan_tt, minute_of_day, dow, is_holiday, baseline_seg, baseline_cell, seg_p90_hist, seg_n_hist, cell_n_hist",,"schedule, calendar and weekly as-of history only; minute_of_day/hour/time_period use the scheduled time (verified in consistency_checks.csv); no feature uses t0 or other observed times"
